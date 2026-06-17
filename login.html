@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Access the Stackly Cloud Panel. Secure, biometrics-ready authorization portal.">
+  <title>Login | Stackly Cloud Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: radial-gradient(circle at 0% 0%, rgba(112, 0, 255, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 100% 100%, rgba(0, 240, 255, 0.05) 0%, transparent 50%),
+                  var(--bg-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    /* Lock scrollbar on desktop and fit perfectly */
+    @media (min-width: 769px) {
+      body {
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+    
+    .auth-card {
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 240, 255, 0.05);
+    }
+    
+    .auth-left {
+      background: linear-gradient(135deg, rgba(11, 15, 25, 0.9) 0%, rgba(17, 24, 39, 0.95) 100%);
+      padding: 35px;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    
+    .auth-right {
+      padding: 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .auth-art-glow {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: var(--primary);
+      filter: blur(80px);
+      opacity: 0.15;
+      top: 20%;
+      left: 20%;
+      pointer-events: none;
+    }
+    
+    .auth-art {
+      width: 100%;
+      aspect-ratio: 1.25;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(0, 0, 0, 0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+    
+    .auth-left h2 {
+      font-size: 24px;
+    }
+    
+    .auth-left p {
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    
+    .auth-header {
+      margin-bottom: 20px;
+    }
+    
+    .auth-header h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+    
+    .auth-header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .form-group label {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    
+    .form-input {
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    
+    .form-select {
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+    
+    .auth-footer-text {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    
+    .auth-footer-text a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    .auth-footer-text a:hover {
+      text-decoration: underline;
+    }
+    
+    @keyframes rotateCW {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes rotateCCW {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    
+    @media (max-width: 768px) {
+      .auth-card {
+        grid-template-columns: 1fr;
+      }
+      .auth-left {
+        display: none;
+      }
+      .auth-right {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glass-card auth-card">
+    <!-- Left graphic side -->
+    <div class="auth-left">
+      <div class="auth-art-glow"></div>
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <span>Stackly</span>
+      </a>
+
+      <div>
+        <h2>Access Authorized Node</h2>
+        <p>Log in with your credentials to sync with the nearest cloud computing core.</p>
+        
+        <div class="auth-art">
+          <!-- Highly animated cryptographic node shield -->
+          <svg viewBox="0 0 200 200" style="width: 140px; height: 140px; filter: drop-shadow(0 0 15px rgba(0, 240, 255, 0.4));">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,8" style="animation: rotateCW 25s linear infinite; transform-origin: center;" />
+            <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(112, 0, 255, 0.2)" stroke-width="2" />
+            <circle cx="100" cy="100" r="60" fill="none" stroke="var(--primary)" stroke-width="1" stroke-dasharray="25 15" style="animation: rotateCCW 12s linear infinite; transform-origin: center;" />
+            
+            <!-- Shield Visual -->
+            <path d="M 100 55 C 120 55 135 60 135 60 L 135 105 C 135 135 100 155 100 155 C 100 155 65 135 65 105 L 65 60 C 65 60 80 55 100 55 Z" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linecap="round" />
+            
+            <!-- Padlock Details -->
+            <rect x="85" y="95" width="30" height="22" rx="4" fill="none" stroke="var(--primary)" stroke-width="2" />
+            <path d="M 91 95 L 91 87 C 91 80 109 80 109 87 L 109 95" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" />
+            <circle cx="100" cy="104" r="2.5" fill="var(--primary)" />
+            <line x1="100" y1="106.5" x2="100" y2="111" stroke="var(--primary)" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--primary);">
+        <i class="fa-solid fa-shield-halved"></i> SECURE INTEGRATION ACTIVATED
+      </div>
+    </div>
+
+    <!-- Right form side -->
+    <div class="auth-right">
+      <div class="auth-header">
+        <h1>Cloud Panel</h1>
+        <p>Provide credentials to establish gateway session.</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <!-- Email Input -->
+        <div class="form-group">
+          <label for="email">NOC Email</label>
+          <input type="email" id="email" class="form-input" placeholder="operator@stackly.io" required>
+          <div class="form-feedback" id="email-feedback">Enter a valid email address.</div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+          <label for="password">Access Password</label>
+          <div class="form-input-wrapper">
+            <input type="password" id="password" class="form-input" placeholder="••••••••••••" required>
+            <i class="fa-solid fa-eye toggle-password" id="toggle-password-icon"></i>
+          </div>
+          <div class="form-feedback" id="password-feedback">
+            Password must contain at least 8 characters, including 1 uppercase, 1 lowercase, 1 digit, and 1 special symbol.
+          </div>
+        </div>
+
+        <!-- Role Selector -->
+        <div class="form-group">
+          <label for="role">Control Node Role</label>
+          <select id="role" class="form-select" required>
+            <option value="" disabled selected>Select Authorization Role</option>
+            <option value="user">Infrastructure User (Standard Console)</option>
+            <option value="admin">System Administrator (Root Shell)</option>
+          </select>
+          <div class="form-feedback" id="role-feedback">Please assign your control authorization level.</div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+          Authenticate Node <i class="fa-solid fa-key"></i>
+        </button>
+      </form>
+
+      <div class="auth-footer-text">
+        Need credential registration? <a href="register.html">Create Console Account</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Toggle Password Visibility
+      const passwordInput = document.getElementById('password');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+
+      if (togglePasswordIcon && passwordInput) {
+        togglePasswordIcon.addEventListener('click', () => {
+          if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            togglePasswordIcon.classList.remove('fa-eye');
+            togglePasswordIcon.classList.add('fa-eye-slash');
+          } else {
+            passwordInput.type = 'password';
+            togglePasswordIcon.classList.remove('fa-eye-slash');
+            togglePasswordIcon.classList.add('fa-eye');
+          }
+        });
+      }
+
+      // Validations
+      const loginForm = document.getElementById('login-form');
+      const emailInput = document.getElementById('email');
+      const roleSelect = document.getElementById('role');
+
+      const emailFeedback = document.getElementById('email-feedback');
+      const passwordFeedback = document.getElementById('password-feedback');
+      const roleFeedback = document.getElementById('role-feedback');
+
+      const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let isValid = true;
+
+          // Validate Email
+          if (!emailRegex.test(emailInput.value)) {
+            emailInput.style.borderColor = 'var(--error)';
+            emailFeedback.classList.add('error');
+            isValid = false;
+          } else {
+            emailInput.style.borderColor = 'var(--success)';
+            emailFeedback.classList.remove('error');
+          }
+
+          // Validate Password
+          if (!strongPasswordRegex.test(passwordInput.value)) {
+            passwordInput.style.borderColor = 'var(--error)';
+            passwordFeedback.classList.add('error');
+            isValid = false;
+          } else {
+            passwordInput.style.borderColor = 'var(--success)';
+            passwordFeedback.classList.remove('error');
+          }
+
+          // Validate Role
+          if (roleSelect.value === "") {
+            roleSelect.style.borderColor = 'var(--error)';
+            roleFeedback.classList.add('error');
+            isValid = false;
+          } else {
+            roleSelect.style.borderColor = 'var(--success)';
+            roleFeedback.classList.remove('error');
+          }
+
+          // Redirect if Valid
+          if (isValid) {
+            const selectedRole = roleSelect.value;
+            localStorage.setItem('userEmail', emailInput.value);
+            localStorage.setItem('userRole', selectedRole);
+
+            if (selectedRole === 'admin') {
+              window.location.href = 'admin-dashboard.html';
+            } else {
+              window.location.href = 'user-dashboard.html';
+            }
+          }
+        });
+
+        // Clear errors on input
+        emailInput.addEventListener('input', () => {
+          if (emailRegex.test(emailInput.value)) {
+            emailInput.style.borderColor = 'rgba(255,255,255,0.06)';
+            emailFeedback.classList.remove('error');
+          }
+        });
+
+        passwordInput.addEventListener('input', () => {
+          if (strongPasswordRegex.test(passwordInput.value)) {
+            passwordInput.style.borderColor = 'rgba(255,255,255,0.06)';
+            passwordFeedback.classList.remove('error');
+          }
+        });
+
+        roleSelect.addEventListener('change', () => {
+          if (roleSelect.value !== "") {
+            roleSelect.style.borderColor = 'rgba(255,255,255,0.06)';
+            roleFeedback.classList.remove('error');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

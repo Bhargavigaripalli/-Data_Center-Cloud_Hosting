@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Stackly cloud services: high performance VPS, dedicated bare metal servers, CDN edge, and secure colocation.">
+  <title>Services | Stackly Cloud Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       NAVBAR
+  ========================================== -->
+  <header class="navbar-wrapper" id="navbar-wrapper">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <span>Stackly</span>
+        </a>
+        
+        <div class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="services.html" class="nav-link active">Services</a></li>
+            <li><a href="blog.html" class="nav-link">Blog</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+
+          <div class="nav-buttons">
+            <a href="login.html" class="btn-secondary">Login</a>
+            <a href="register.html" class="btn-primary">Get Started</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       1. SUBPAGE HERO
+  ========================================== -->
+  <div class="sub-hero">
+    <div class="container">
+      <div class="section-tag"><i class="fa-solid fa-gears"></i> Technical Offerings</div>
+      <h1>Enterprise Cloud Services</h1>
+      <p>Flexible computing configurations designed to handle extreme scale and secure sensitive microservices.</p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. COLOCATION SERVICES
+  ========================================== -->
+  <section class="colocation-section">
+    <div class="container">
+      <div class="service-details-grid">
+        <div class="service-details-content reveal">
+          <div class="section-tag"><i class="fa-solid fa-warehouse"></i> Colocation</div>
+          <h3>Tier-4 Cage & Rack Space</h3>
+          <p>
+            Rent secure cage spaces or physical server racks directly in our hyper-efficient datacenters. We provide redundant 2N electrical lines, dual automatic transfer switches (ATS), and guaranteed cooling parameters with SLA-backed guarantees.
+          </p>
+          <ul class="server-spec" style="margin-top: 15px;">
+            <li><span>Electricity Line</span> <span>Dual active A+B lines</span></li>
+            <li><span>UPS backup</span> <span>15 min lithium-ion buffer</span></li>
+            <li><span>Physical containment</span> <span>Biometric cage gates</span></li>
+          </ul>
+        </div>
+        <div class="service-details-image reveal">
+          <!-- WebP image of servers / networking -->
+          <img src="./images/service.1.webp" alt="Stackly Server Colocation Cage" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. MANAGED VPS & KUBERNETES
+  ========================================== -->
+  <section class="managed-section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="service-details-grid">
+        <div class="service-details-image reveal">
+          <!-- WebP image of technology -->
+          <img src="./images/hero.webp" alt="Stackly Cloud Infrastructure" loading="lazy">
+        </div>
+        
+        <div class="service-details-content reveal">
+          <div class="section-tag"><i class="fa-solid fa-cubes"></i> Compute</div>
+          <h3>Elastic Cloud Clusters</h3>
+          <p>
+            Deploy virtual private servers (VPS) or scale container orchestrations across multiple geographical zones. Our managed control plane handles hypervisor monitoring, automated backups, and cluster sizing parameters dynamically.
+          </p>
+          <ul class="server-spec" style="margin-top: 15px;">
+            <li><span>Provision Speed</span> <span>Under 45 seconds</span></li>
+            <li><span>Host OS support</span> <span>Ubuntu, Debian, RHEL, Alpine</span></li>
+            <li><span>Node isolation</span> <span>Dedicated KVM Hypervisor</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. ENTERPRISE CYBERSECURITY
+  ========================================== -->
+  <section class="security-section">
+    <div class="container">
+      <div class="service-details-grid">
+        <div class="service-details-content reveal">
+          <div class="section-tag"><i class="fa-solid fa-shield-halved"></i> Cybersecurity</div>
+          <h3>Layer 7 Traffic Scrubbing</h3>
+          <p>
+            Keep your network stack safe. Our security nodes perform continuous inspection of traffic, scrubbing DDoS injection attempts, SQL overflows, and malicious BOT requests before they touch your server instances.
+          </p>
+          <ul class="server-spec" style="margin-top: 15px;">
+            <li><span>Bandwidth limit capacity</span> <span>1.2 Tbps mitigation</span></li>
+            <li><span>Network Firewalls</span> <span>Dynamic ingress rule config</span></li>
+            <li><span>Audit Compliance</span> <span>HIPAA, PCI-DSS SOC2 ready</span></li>
+          </ul>
+        </div>
+        <div class="service-details-image reveal">
+          <!-- WebP image of security -->
+          <img src="./images/service.2.webp" alt="Stackly Network Security Infrastructure" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. BACKUP & DISASTER RECOVERY
+  ========================================== -->
+  <section class="recovery-section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="service-details-grid">
+        <div class="service-details-image reveal">
+          <!-- WebP image of backup systems -->
+          <img src="./images/service.3.webp" alt="Stackly Disaster Recovery NOC" loading="lazy">
+        </div>
+        
+        <div class="service-details-content reveal">
+          <div class="section-tag"><i class="fa-solid fa-database"></i> Continuity</div>
+          <h3>Multi-Region Block Backups</h3>
+          <p>
+            Avoid data loss during local cluster outages. Stackly's continuous snapshot pipelines replicate your block storage volumes to independent physical regions asynchronously. Restore databases in seconds to any active node.
+          </p>
+          <ul class="server-spec" style="margin-top: 15px;">
+            <li><span>Snapshot Frequency</span> <span>Custom scheduling (up to 5 min)</span></li>
+            <li><span>Transfer Encryption</span> <span>AES-256 GCM</span></li>
+            <li><span>Recovery Time (RTO)</span> <span>Under 2 minutes</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+  ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span>Stackly</span>
+          </a>
+          <p>
+            Enterprise-grade, liquid-cooled bare metal architectures and high-performance cloud hosting nodes built for modern DevOps teams.
+          </p>
+        </div>
+        
+        <div class="footer-col">
+         <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Stackly</a></li>
+            <li><a href="blog.html">Developer Log</a></li>
+            <li><a href="contact.html">Connect NOC</a></li>
+            <li><a href="404.html">Green Datacenters</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Security Hub</h4>
+          <ul>
+            <li><a href="404.html">Compliance Specs</a></li>
+            <li><a href="404.html">Service Status</a></li>
+            <li><a href="404.html">Privacy Charter</a></li>
+            <li><a href="404.html">Legal Policies</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly Infrastructure Networks. All rights reserved.</p>
+        <div class="social-links">
+          <a href="404.html"><i class="fa-brands fa-github"></i></a>
+          <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
+          <a href="404.html"><i class="fa-brands fa-discord"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

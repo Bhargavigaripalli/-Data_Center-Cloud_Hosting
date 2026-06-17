@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Stackly support. Open NOC tickets, request datacenter access or cage tours.">
+  <title>Contact NOC | Stackly Cloud Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       NAVBAR
+  ========================================== -->
+  <header class="navbar-wrapper" id="navbar-wrapper">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <span>Stackly</span>
+        </a>
+        
+        <div class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="services.html" class="nav-link">Services</a></li>
+            <li><a href="blog.html" class="nav-link">Blog</a></li>
+            <li><a href="contact.html" class="nav-link active">Contact</a></li>
+          </ul>
+
+          <div class="nav-buttons">
+            <a href="login.html" class="btn-secondary">Login</a>
+            <a href="register.html" class="btn-primary">Get Started</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       1. SUBPAGE HERO
+  ========================================== -->
+  <div class="sub-hero">
+    <div class="container">
+      <div class="section-tag"><i class="fa-solid fa-headset"></i> NOC Hotline</div>
+      <h1>Connect with operations</h1>
+      <p>Open tickets directly with our Tier-3 systems support or arrange physical rack space inspection tours.</p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. CONTACT DETAILS CARDS
+  ========================================== -->
+  <section class="contact-details-section">
+    <div class="container">
+      <div class="contact-info-grid">
+        <div class="glass-card contact-card reveal">
+          <i class="fa-solid fa-phone-volume"></i>
+          <h3>NOC Support Hotline</h3>
+          <p style="margin: 10px 0;">24/7 client systems emergency line.</p>
+          <a href="#" style="color: var(--primary); font-family: var(--font-mono); font-weight: 600;">+1 (800) 555-STCK</a>
+        </div>
+
+        <div class="glass-card contact-card reveal">
+          <i class="fa-solid fa-envelope-open-text"></i>
+          <h3>Operations Email</h3>
+          <p style="margin: 10px 0;">Standard ticket requests response under 15 min.</p>
+          <a href="#" style="color: var(--primary); font-family: var(--font-mono); font-weight: 600;">noc@stackly.io</a>
+        </div>
+
+        <div class="glass-card contact-card reveal">
+          <i class="fa-solid fa-location-dot"></i>
+          <h3>Virginia Datacenter NOC-1</h3>
+          <p style="margin: 10px 0;">Main server containment plant.</p>
+          <span style="font-size: 13px; color: var(--text-muted);">Ashburn, VA 20147, USA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. INTERACTIVE CONTACT FORM
+  ========================================== -->
+  <section class="contact-form-section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="infra-grid">
+        <div class="infra-content reveal">
+          <span class="section-tag"><i class="fa-solid fa-ticket"></i> Queue Ticket</span>
+          <h3>Initialize Support Ticket</h3>
+          <p style="margin-bottom: 20px;">
+            Input your server rack information, query priority, and logs below. The next available Network Operations officer will join the thread within minutes.
+          </p>
+          <div style="font-size: 14px; color: var(--text-secondary); line-height: 2;">
+            <p><i class="fa-solid fa-circle-check" style="color: var(--success); margin-right: 8px;"></i> Live queue wait time: <strong>4.2 minutes</strong></p>
+            <p><i class="fa-solid fa-circle-check" style="color: var(--success); margin-right: 8px;"></i> Online operators: <strong>12 Active</strong></p>
+          </div>
+        </div>
+
+        <div class="glass-card reveal">
+          <form id="noc-ticket-form">
+            <div class="form-group">
+              <label for="ticket-name">Developer Name</label>
+              <input type="text" id="ticket-name" class="form-input" placeholder="Sarah Miller" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="ticket-email">Verification Email</label>
+              <input type="email" id="ticket-email" class="form-input" placeholder="sarah@company.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="ticket-priority">Ticket Severity</label>
+              <select id="ticket-priority" class="form-select" required>
+                <option value="low">Severity 3 - General Info</option>
+                <option value="medium">Severity 2 - VPS Latency Spike</option>
+                <option value="high">Severity 1 - Host Offline Crisis</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ticket-msg">Log Details / Request</label>
+              <textarea id="ticket-msg" class="form-input" rows="4" placeholder="Paste traceroute or VM system error code..." required style="resize: none;"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+              Transmit Ticket <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. FAQ ACCORDION SECTION
+  ========================================== -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-circle-question"></i> Answers</div>
+        <h2>Frequently Asked Questions</h2>
+        <p>Common questions concerning security clearances, SLA guarantees, and server setups.</p>
+      </div>
+
+      <div class="faq-container reveal">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <span>What criteria determines the 99.99% Uptime Guarantee?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-content">
+            <p>Our SLA covers hypervisor node access, power loop redundancy, and edge gateway routing. If your virtual server instance drops due to structural failures, credits are automatically applied to your next billing cycle.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <span>Can developers request a physical datacenter inspection tour?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-content">
+            <p>Yes. Certified enterprise clients can arrange secure tours of our Ashburn plant. Government-level background verification and biometrics registration are required at least 7 days before access is granted.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-trigger">
+            <span>How does cooling affect overall pricing?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-content">
+            <p>Because our closed-loop cooling design consumes 90% less energy than dry coolers, we save thousands of megawatts annually. We pass these operational electrical savings directly to you through lower VPS pricing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. DATACENTER VISIT REQUEST
+  ========================================== -->
+  <section class="visit-section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="infra-grid" style="grid-template-columns: 0.8fr 1.2fr;">
+        <div class="glass-card reveal">
+          <form id="visit-form">
+            <div class="form-group">
+              <label for="visit-name">Legal Name</label>
+              <input type="text" id="visit-name" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="visit-company">Enterprise Entity</label>
+              <input type="text" id="visit-company" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label for="visit-date">Target Date</label>
+              <input type="date" id="visit-date" class="form-input" required>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Submit Tour Request</button>
+          </form>
+        </div>
+
+        <div class="infra-content reveal" style="padding-left: 30px;">
+          <span class="section-tag"><i class="fa-solid fa-building-shield"></i> Security Cages</span>
+          <h3>Secure Datacenter Visit Authorization</h3>
+          <p style="margin-bottom: 20px;">
+            Please fill out the request form on the left. Datacenter cage doors are regulated by biometric security checklocks and round-the-clock video monitoring. Tours are restricted to verified IT administrators and engineering officers.
+          </p>
+          <div style="border-left: 2px solid var(--primary); padding-left: 15px; font-style: italic; font-size: 14px;">
+            "Security is not a feature at Stackly; it is the absolute foundation of our hosting footprint."
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+  ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span>Stackly</span>
+          </a>
+          <p>
+            Enterprise-grade, liquid-cooled bare metal architectures and high-performance cloud hosting nodes built for modern DevOps teams.
+          </p>
+        </div>
+        
+        <div class="footer-col">
+        <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Stackly</a></li>
+            <li><a href="blog.html">Developer Log</a></li>
+            <li><a href="contact.html">Connect NOC</a></li>
+            <li><a href="404.html">Green Datacenters</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Security Hub</h4>
+          <ul>
+            <li><a href="404.html">Compliance Specs</a></li>
+            <li><a href="404.html">Service Status</a></li>
+            <li><a href="404.html">Privacy Charter</a></li>
+            <li><a href="404.html">Legal Policies</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly Infrastructure Networks. All rights reserved.</p>
+        <div class="social-links">
+          <a href="404.html"><i class="fa-brands fa-github"></i></a>
+          <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
+          <a href="404.html"><i class="fa-brands fa-discord"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Mock submit handlers for demo
+      const ticketForm = document.getElementById('noc-ticket-form');
+      const visitForm = document.getElementById('visit-form');
+
+      if (ticketForm) {
+        ticketForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert("Ticket transmitted! Routing request to the next available NOC agent.");
+          ticketForm.reset();
+        });
+      }
+
+      if (visitForm) {
+        visitForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert("Tour request submitted! Our security clearances officer will reach out via email within 24 hours.");
+          visitForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

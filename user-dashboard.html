@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stackly User Cloud Console - Manage active server allocations.">
+  <title>User Console | Stackly Cloud Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="user-dashboard-root">
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div>
+        <div class="logo dashboard-logo">
+          <div class="logo-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <span>Stackly</span>
+        </div>
+        
+        <ul class="sidebar-menu">
+          <li>
+            <a href="#" class="sidebar-link active">
+              <i class="fa-solid fa-cubes"></i> <span>Overview</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-link">
+              <i class="fa-solid fa-server"></i> <span>VPS Clusters</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-link">
+              <i class="fa-solid fa-database"></i> <span>Databases</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-link">
+              <i class="fa-solid fa-network-wired"></i> <span>Load Balancers</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-link">
+              <i class="fa-solid fa-shield-halved"></i> <span>Security</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="sidebar-link">
+              <i class="fa-solid fa-credit-card"></i> <span>Billing</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-secondary logout-btn" style="width: 100%; justify-content: center;">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <div>
+          <h1>User Console</h1>
+          <p style="font-size: 14px;">Cluster status: <span style="color: var(--success); font-weight: 600;"><i class="fa-solid fa-circle" style="font-size: 8px; animation: blink 1.2s infinite; margin-right: 5px;"></i> Operational</span></p>
+        </div>
+        <div class="user-profile-widget">
+          <div class="avatar" id="avatar-letters">U</div>
+          <div>
+            <h4 id="profile-email">user@stackly.io</h4>
+            <p style="font-size: 11px; font-family: var(--font-mono); color: var(--primary);">CLIENT CONSOLE</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Grid of Stats -->
+      <section class="dashboard-grid" style="padding: 0; margin-bottom: 40px;">
+        <div class="glass-card">
+          <div class="panel-title">
+            <i class="fa-solid fa-microchip"></i> CPU Utilization
+          </div>
+          <div class="metric-box">
+            <div class="metric-circle" id="live-cpu-val">34%</div>
+            <p style="font-size: 12px; max-width: 130px;">Dynamic compute loads across 4 instances.</p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="panel-title">
+            <i class="fa-solid fa-memory"></i> RAM Allocation
+          </div>
+          <div class="metric-box">
+            <div class="metric-circle violet" id="live-mem-val">52%</div>
+            <p style="font-size: 12px; max-width: 130px;">16.4 GB allocated of 32 GB VPS limit.</p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="panel-title">
+            <i class="fa-solid fa-gauge-high"></i> Inbound Latency
+          </div>
+          <div class="metric-box">
+            <div class="metric-circle pink" id="live-latency-val">12ms</div>
+            <p style="font-size: 12px; max-width: 130px;">Global ping average from NOC routing node.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Server Table -->
+      <div class="glass-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 style="font-size: 20px;"><i class="fa-solid fa-server" style="color: var(--primary); margin-right: 10px;"></i> Allocated Cloud Racks</h3>
+          <button class="btn-primary" style="padding: 8px 16px; font-size: 12px;">
+            Deploy Node <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+
+        <div class="data-table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Instance Name</th>
+                <th>IP Address</th>
+                <th>Spec Allocation</th>
+                <th>Bandwidth Load</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 600;">nyc-core-vps-01</td>
+                <td style="font-family: var(--font-mono); font-size: 13px;">192.168.10.45</td>
+                <td>4 Cores / 8 GB</td>
+                <td>120.4 GB / Month</td>
+                <td>
+                  <span class="status-badge running">
+                    <span class="status-indicator-dot"></span> Active
+                  </span>
+                </td>
+                <td>
+                  <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;">Configure</button>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600;">lon-edge-vps-04</td>
+                <td style="font-family: var(--font-mono); font-size: 13px;">192.168.12.8</td>
+                <td>2 Cores / 4 GB</td>
+                <td>84.1 GB / Month</td>
+                <td>
+                  <span class="status-badge running">
+                    <span class="status-indicator-dot"></span> Active
+                  </span>
+                </td>
+                <td>
+                  <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;">Configure</button>
+                </td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600;">sgp-db-node-12</td>
+                <td style="font-family: var(--font-mono); font-size: 13px;">10.0.4.150</td>
+                <td>8 Cores / 16 GB</td>
+                <td>412.9 GB / Month</td>
+                <td>
+                  <span class="status-badge maintenance">
+                    <span class="status-indicator-dot"></span> Maintenance
+                  </span>
+                </td>
+                <td>
+                  <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;">Configure</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load user specifics from localStorage
+      const userEmail = localStorage.getItem('userEmail') || 'user@stackly.io';
+      document.getElementById('profile-email').innerText = userEmail;
+      
+      const firstLetter = userEmail.charAt(0).toUpperCase();
+      document.getElementById('avatar-letters').innerText = firstLetter;
+    });
+  </script>
+</body>
+</html>

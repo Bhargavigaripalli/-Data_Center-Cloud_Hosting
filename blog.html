@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stackly Developer Log - Insights on cloud architecture, database scaling, data center cooling, and networking.">
+  <title>Developer Log | Stackly Cloud Panel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       NAVBAR
+  ========================================== -->
+  <header class="navbar-wrapper" id="navbar-wrapper">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <span>Stackly</span>
+        </a>
+        
+        <div class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="services.html" class="nav-link">Services</a></li>
+            <li><a href="blog.html" class="nav-link active">Blog</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+          </ul>
+
+          <div class="nav-buttons">
+            <a href="login.html" class="btn-secondary">Login</a>
+            <a href="register.html" class="btn-primary">Get Started</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       1. SUBPAGE HERO
+  ========================================== -->
+  <div class="sub-hero">
+    <div class="container">
+      <div class="section-tag"><i class="fa-solid fa-book-open"></i> Technical Logs</div>
+      <h1>The Stackly Blog</h1>
+      <p>In-depth guides on systems engineering, database sharding, and cooling efficiency architectures.</p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. FEATURED POST
+  ========================================== -->
+  <section class="featured-post-section">
+    <div class="container">
+      <div class="glass-card reveal" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; padding: 40px; align-items: center;">
+        <div>
+          <span class="section-tag" style="background: rgba(112,0,255,0.1); border-color: rgba(112,0,255,0.2); color: var(--secondary);">FEATURED INSIGHT</span>
+          <div class="blog-card-meta" style="margin-top: 15px;">
+            <span><i class="fa-solid fa-user"></i> Marcus Vance</span>
+            <span><i class="fa-solid fa-calendar"></i> June 12, 2026</span>
+            <span><i class="fa-solid fa-clock"></i> 8 Min Read</span>
+          </div>
+          <h2 style="font-size: 26px; margin: 15px 0 20px;">Deploying Quantum-Resistant Encryption Across Global Cloud Edge Nodes</h2>
+          <p style="margin-bottom: 25px;">
+            As quantum decryption capabilities draw closer, Stackly NOC has initialized post-quantum cryptography (PQC) standards across all subsea network loops. Learn how Kyber-based handshakes secure client VPS connections against harvesting attacks.
+          </p>
+          <button class="btn-primary">Read Complete Log</button>
+        </div>
+        <div>
+          <!-- WebP Featured Image -->
+          <img src="./images/service.2.webp" alt="Quantum Encryption Networking" style="border-radius: 12px; width: 100%; object-fit: cover; aspect-ratio: 1.2; border: 1px solid var(--border-color);" loading="eager">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. ARTICLE GRID
+  ========================================== -->
+  <section class="articles-section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-folder-open"></i> Categories</div>
+        <h2>Systems Engineering Feed</h2>
+        <p>Recent architectural writeups from our development and network operations engineers.</p>
+      </div>
+
+      <div class="blog-grid">
+        <!-- Card 1 -->
+        <div class="glass-card blog-card reveal">
+          <img src="./images/about.webp" class="blog-card-img" alt="Liquid Cooling Loops" loading="lazy">
+          <div class="blog-card-meta">
+            <span><i class="fa-solid fa-calendar"></i> June 08, 2026</span>
+            <span><i class="fa-solid fa-clock"></i> 5 Min Read</span>
+          </div>
+          <h3>Reducing Datacenter PUE: The Science of Containment</h3>
+          <p style="font-size: 14px; margin-bottom: 15px;">How shifting our air-flow layouts to fluid-based thermal contact chambers reduced energy consumption across RACK-A clusters.</p>
+          <button class="btn-secondary" style="align-self: flex-start; padding: 6px 14px; font-size: 12px;">Read Post</button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card blog-card reveal">
+          <img src="./images/service.1.webp" class="blog-card-img" alt="Server Operations" loading="lazy">
+          <div class="blog-card-meta">
+            <span><i class="fa-solid fa-calendar"></i> May 27, 2026</span>
+            <span><i class="fa-solid fa-clock"></i> 6 Min Read</span>
+          </div>
+          <h3>Automated Kubernetes Failover Across Transatlantic Nodes</h3>
+          <p style="font-size: 14px; margin-bottom: 15px;">Designing a DNS failover cluster that redirects REST traffic to European nodes in under 12 seconds during localized outages.</p>
+          <button class="btn-secondary" style="align-self: flex-start; padding: 6px 14px; font-size: 12px;">Read Post</button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card blog-card reveal">
+          <img src="./images/hero.webp" class="blog-card-img" alt="Database Sharding" loading="lazy">
+          <div class="blog-card-meta">
+            <span><i class="fa-solid fa-calendar"></i> May 15, 2026</span>
+            <span><i class="fa-solid fa-clock"></i> 10 Min Read</span>
+          </div>
+          <h3>Sharding Multi-Tenant PostgreSQL Databases on Bare Metal</h3>
+          <p style="font-size: 14px; margin-bottom: 15px;">Strategies for isolating client transaction loads without introducing CPU thrashing on shared disk controllers.</p>
+          <button class="btn-secondary" style="align-self: flex-start; padding: 6px 14px; font-size: 12px;">Read Post</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. SYSTEM RELEASE TICKER
+  ========================================== -->
+  <section class="ticker-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag"><i class="fa-solid fa-code-branch"></i> Core Updates</div>
+        <h2>Network Changelog Ticker</h2>
+        <p>Real-time server deployment logs and version updates from Stackly NOC.</p>
+      </div>
+
+      <div class="glass-card reveal" style="padding: 20px; background: rgba(0,0,0,0.2); font-family: var(--font-mono); font-size: 13px; line-height: 1.8;">
+        <div style="border-left: 2px solid var(--primary); padding-left: 15px; margin-bottom: 15px;">
+          <span style="color: var(--primary);">[2026-06-17 08:42:10]</span> NOC-VIRGINIA: Completed firmware updates on Edge Switch Array E3. Latency indicators down 0.8ms.
+        </div>
+        <div style="border-left: 2px solid var(--secondary); padding-left: 15px; margin-bottom: 15px;">
+          <span style="color: var(--secondary);">[2026-06-16 14:15:33]</span> API-PLATFORM: Released version 4.2.1-lts. Adds parameters for programmatic disk hot-swapping.
+        </div>
+        <div style="border-left: 2px solid var(--accent); padding-left: 15px;">
+          <span style="color: var(--accent);">[2026-06-15 22:01:05]</span> NOC-LONDON: Expanded active colocation row C to accommodate 140 new EPYC cabinets. Cooling loop synced.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. NEWSLETTER
+  ========================================== -->
+  <section class="newsletter-signup-section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="glass-card cta-box reveal">
+        <div>
+          <h2>Subscribe to SysAdmin Log</h2>
+          <p style="font-size: 14px;">Receive weekly insights on datacenter designs, networking protocols, and system validations.</p>
+        </div>
+        <form class="cta-form">
+          <input type="email" placeholder="devops-guru@stackly.io" required>
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+  ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span>Stackly</span>
+          </a>
+          <p>
+            Enterprise-grade, liquid-cooled bare metal architectures and high-performance cloud hosting nodes built for modern DevOps teams.
+          </p>
+        </div>
+        
+        <div class="footer-col">
+           <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Stackly</a></li>
+            <li><a href="blog.html">Developer Log</a></li>
+            <li><a href="contact.html">Connect NOC</a></li>
+            <li><a href="404.html">Green Datacenters</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Security Hub</h4>
+          <ul>
+            <li><a href="404.html">Compliance Specs</a></li>
+            <li><a href="404.html">Service Status</a></li>
+            <li><a href="404.html">Privacy Charter</a></li>
+            <li><a href="404.html">Legal Policies</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stackly Infrastructure Networks. All rights reserved.</p>
+        <div class="social-links">
+          <a href="404.html"><i class="fa-brands fa-github"></i></a>
+          <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
+          <a href="404.html"><i class="fa-brands fa-discord"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

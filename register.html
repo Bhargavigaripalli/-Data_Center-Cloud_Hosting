@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register new console credentials for Stackly Cloud Compute nodes.">
+  <title>Create Console Account | Stackly</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      background: radial-gradient(circle at 100% 0%, rgba(112, 0, 255, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 0% 100%, rgba(0, 240, 255, 0.05) 0%, transparent 50%),
+                  var(--bg-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 15px;
+    }
+
+    /* Prevent scrolling on desktop and fit container */
+    @media (min-width: 769px) {
+      body {
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+    
+    .auth-card {
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(112, 0, 255, 0.05);
+    }
+    
+    .auth-left {
+      background: linear-gradient(135deg, rgba(11, 15, 25, 0.9) 0%, rgba(17, 24, 39, 0.95) 100%);
+      padding: 30px;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    
+    .auth-right {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .auth-art-glow {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: var(--secondary);
+      filter: blur(80px);
+      opacity: 0.15;
+      bottom: 20%;
+      right: 20%;
+      pointer-events: none;
+    }
+    
+    .auth-art {
+      width: 100%;
+      aspect-ratio: 1.35;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      position: relative;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+    
+    .auth-left h2 {
+      font-size: 22px;
+    }
+    
+    .auth-left p {
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    
+    .auth-header {
+      margin-bottom: 15px;
+    }
+    
+    .auth-header h1 {
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+    
+    .auth-header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    
+    .form-group {
+      margin-bottom: 12px;
+    }
+    
+    .form-group label {
+      font-size: 12px;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    
+    .form-input {
+      padding: 9px 12px;
+      font-size: 13.5px;
+    }
+    
+    .auth-footer-text {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    
+    .auth-footer-text a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    .auth-footer-text a:hover {
+      text-decoration: underline;
+    }
+    
+    @media (max-width: 768px) {
+      .auth-card {
+        grid-template-columns: 1fr;
+      }
+      .auth-left {
+        display: none;
+      }
+      .auth-right {
+        padding: 25px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glass-card auth-card">
+    <!-- Left graphic side -->
+    <div class="auth-left">
+      <div class="auth-art-glow"></div>
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <span>Stackly</span>
+      </a>
+
+      <div>
+        <h2>Provision Cloud Workspace</h2>
+        <p>Register console identifiers to deploy virtual server racks and scalable VPS.</p>
+        
+        <div class="auth-art">
+          <div class="server-rack-visual" style="height: 100%;">
+            <div class="rack" style="border-color: rgba(255, 0, 127, 0.2); padding: 8px;">
+              <div class="rack-header" style="background: var(--accent); height: 6px;"></div>
+              <div class="rack-unit" style="height: 5px; margin: 4px 0;"></div>
+              <div class="rack-unit" style="height: 5px; margin: 4px 0;"></div>
+              <div class="rack-unit" style="height: 5px; margin: 4px 0;"></div>
+              <div class="rack-unit" style="height: 5px; margin: 4px 0;"></div>
+            </div>
+            <div class="rack" style="padding: 8px;">
+              <div class="rack-header" style="background: var(--primary); height: 6px;"></div>
+              <div class="rack-unit" style="height: 5px; margin: 4px 0;"></div>
+              <div class="rack-unit" style="height: 5px; margin: 4px 0;"></div>
+              <div class="rack-unit" style="height: 5px; margin: 4px 0;"></div>
+              <div class="rack-unit" style="height: 5px; margin: 4px 0;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-family: var(--font-mono); font-size: 11px; color: var(--accent);">
+        <i class="fa-solid fa-server"></i> CLUSTER NODE ACTIVE REGISTRATION
+      </div>
+    </div>
+
+    <!-- Right form side -->
+    <div class="auth-right">
+      <div class="auth-header">
+        <h1>Register Node</h1>
+        <p>Create a secure network administrator key profile.</p>
+      </div>
+
+      <form id="register-form" novalidate>
+        <!-- Name Input -->
+        <div class="form-group">
+          <label for="name">Full Name (Alphabets only, max 16)</label>
+          <input type="text" id="name" class="form-input" placeholder="Operator Name" required>
+          <div class="form-feedback" id="name-feedback">Name must contain only alphabets and be maximum 16 characters.</div>
+        </div>
+
+        <!-- Email Input -->
+        <div class="form-group">
+          <label for="email">NOC Email</label>
+          <input type="email" id="email" class="form-input" placeholder="operator@stackly.io" required>
+          <div class="form-feedback" id="email-feedback">Enter a valid email address.</div>
+        </div>
+
+        <!-- Mobile Number Input -->
+        <div class="form-group">
+          <label for="mobile">Mobile Number (Exactly 10 digits)</label>
+          <input type="tel" id="mobile" class="form-input" placeholder="9876543210" required>
+          <div class="form-feedback" id="mobile-feedback">Mobile number must contain exactly 10 digits (numbers only).</div>
+        </div>
+
+        <!-- Password Input -->
+        <div class="form-group">
+          <label for="password">Access Password</label>
+          <div class="form-input-wrapper">
+            <input type="password" id="password" class="form-input" placeholder="••••••••••••" required>
+            <i class="fa-solid fa-eye toggle-password" id="toggle-password-icon"></i>
+          </div>
+          <div class="form-feedback" id="password-feedback">
+            Password must contain at least 8 characters, including 1 uppercase, 1 lowercase, 1 digit, and 1 special symbol.
+          </div>
+        </div>
+
+        <!-- Confirm Password Input -->
+        <div class="form-group">
+          <label for="confirm-password">Confirm Password</label>
+          <div class="form-input-wrapper">
+            <input type="password" id="confirm-password" class="form-input" placeholder="••••••••••••" required>
+            <i class="fa-solid fa-eye toggle-password" id="toggle-confirm-password-icon"></i>
+          </div>
+          <div class="form-feedback" id="confirm-password-feedback">Passwords do not match.</div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 5px;">
+          Deploy Profile Account <i class="fa-solid fa-user-plus"></i>
+        </button>
+      </form>
+
+      <div class="auth-footer-text">
+        Already have credentials? <a href="login.html">Access Console Login</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Toggle Password Visibility (Access Password)
+      const passwordInput = document.getElementById('password');
+      const togglePasswordIcon = document.getElementById('toggle-password-icon');
+
+      if (togglePasswordIcon && passwordInput) {
+        togglePasswordIcon.addEventListener('click', () => {
+          if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            togglePasswordIcon.classList.remove('fa-eye');
+            togglePasswordIcon.classList.add('fa-eye-slash');
+          } else {
+            passwordInput.type = 'password';
+            togglePasswordIcon.classList.remove('fa-eye-slash');
+            togglePasswordIcon.classList.add('fa-eye');
+          }
+        });
+      }
+
+      // Toggle Password Visibility (Confirm Password)
+      const confirmPasswordInput = document.getElementById('confirm-password');
+      const toggleConfirmPasswordIcon = document.getElementById('toggle-confirm-password-icon');
+
+      if (toggleConfirmPasswordIcon && confirmPasswordInput) {
+        toggleConfirmPasswordIcon.addEventListener('click', () => {
+          if (confirmPasswordInput.type === 'password') {
+            confirmPasswordInput.type = 'text';
+            toggleConfirmPasswordIcon.classList.remove('fa-eye');
+            toggleConfirmPasswordIcon.classList.add('fa-eye-slash');
+          } else {
+            confirmPasswordInput.type = 'password';
+            toggleConfirmPasswordIcon.classList.remove('fa-eye-slash');
+            toggleConfirmPasswordIcon.classList.add('fa-eye');
+          }
+        });
+      }
+
+      // Validations
+      const registerForm = document.getElementById('register-form');
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const mobileInput = document.getElementById('mobile');
+
+      const nameFeedback = document.getElementById('name-feedback');
+      const emailFeedback = document.getElementById('email-feedback');
+      const mobileFeedback = document.getElementById('mobile-feedback');
+      const passwordFeedback = document.getElementById('password-feedback');
+      const confirmPasswordFeedback = document.getElementById('confirm-password-feedback');
+
+      const strongPasswordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const nameRegex = /^[a-zA-Z\s]+$/;
+      const mobileRegex = /^[0-9]{10}$/;
+
+      if (registerForm) {
+        registerForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          let isValid = true;
+
+          // 1. Name Check (Only alphabets/spaces, max 16 chars)
+          const nameValue = nameInput.value.trim();
+          if (!nameRegex.test(nameValue) || nameValue.length > 16) {
+            nameInput.style.borderColor = 'var(--error)';
+            nameFeedback.classList.add('error');
+            isValid = false;
+          } else {
+            nameInput.style.borderColor = 'var(--success)';
+            nameFeedback.classList.remove('error');
+          }
+
+          // 2. Email Check
+          if (!emailRegex.test(emailInput.value)) {
+            emailInput.style.borderColor = 'var(--error)';
+            emailFeedback.classList.add('error');
+            isValid = false;
+          } else {
+            emailInput.style.borderColor = 'var(--success)';
+            emailFeedback.classList.remove('error');
+          }
+
+          // 3. Mobile Number Check (Exactly 10 numbers)
+          if (!mobileRegex.test(mobileInput.value)) {
+            mobileInput.style.borderColor = 'var(--error)';
+            mobileFeedback.classList.add('error');
+            isValid = false;
+          } else {
+            mobileInput.style.borderColor = 'var(--success)';
+            mobileFeedback.classList.remove('error');
+          }
+
+          // 4. Password Check
+          if (!strongPasswordRegex.test(passwordInput.value)) {
+            passwordInput.style.borderColor = 'var(--error)';
+            passwordFeedback.classList.add('error');
+            isValid = false;
+          } else {
+            passwordInput.style.borderColor = 'var(--success)';
+            passwordFeedback.classList.remove('error');
+          }
+
+          // 5. Confirm Password Check
+          if (confirmPasswordInput.value !== passwordInput.value || confirmPasswordInput.value === '') {
+            confirmPasswordInput.style.borderColor = 'var(--error)';
+            confirmPasswordFeedback.classList.add('error');
+            isValid = false;
+          } else {
+            confirmPasswordInput.style.borderColor = 'var(--success)';
+            confirmPasswordFeedback.classList.remove('error');
+          }
+
+          // Redirect on Success
+          if (isValid) {
+            localStorage.setItem('registeredName', nameValue);
+            localStorage.setItem('registeredEmail', emailInput.value);
+            localStorage.setItem('registeredMobile', mobileInput.value);
+            
+            alert("System Profile Created Successfully! Redirecting to auth portal...");
+            window.location.href = 'login.html';
+          }
+        });
+
+        // Event listeners to clear errors as user typing
+        nameInput.addEventListener('input', () => {
+          const val = nameInput.value.trim();
+          if (nameRegex.test(val) && val.length <= 16) {
+            nameInput.style.borderColor = 'rgba(255,255,255,0.06)';
+            nameFeedback.classList.remove('error');
+          }
+        });
+
+        emailInput.addEventListener('input', () => {
+          if (emailRegex.test(emailInput.value)) {
+            emailInput.style.borderColor = 'rgba(255,255,255,0.06)';
+            emailFeedback.classList.remove('error');
+          }
+        });
+
+        mobileInput.addEventListener('input', () => {
+          if (mobileRegex.test(mobileInput.value)) {
+            mobileInput.style.borderColor = 'rgba(255,255,255,0.06)';
+            mobileFeedback.classList.remove('error');
+          }
+        });
+
+        passwordInput.addEventListener('input', () => {
+          if (strongPasswordRegex.test(passwordInput.value)) {
+            passwordInput.style.borderColor = 'rgba(255,255,255,0.06)';
+            passwordFeedback.classList.remove('error');
+          }
+        });
+
+        confirmPasswordInput.addEventListener('input', () => {
+          if (confirmPasswordInput.value === passwordInput.value) {
+            confirmPasswordInput.style.borderColor = 'rgba(255,255,255,0.06)';
+            confirmPasswordFeedback.classList.remove('error');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
