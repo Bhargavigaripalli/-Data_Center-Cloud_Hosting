@@ -217,27 +217,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3000);
 
     // Global listener for dashboard clicks
-    document.addEventListener('click', (e) => {
-      const targetLink = e.target.closest('a, button, .btn');
-      if (!targetLink) return;
+    // Global listener for dashboard clicks
+document.addEventListener('click', (e) => {
+  const targetLink = e.target.closest('a, button, .btn');
+  if (!targetLink) return;
 
-      // Allow logout button
-      if (targetLink.classList.contains('logout-btn') || targetLink.closest('.logout-btn')) {
-        e.preventDefault();
-        window.location.href = 'index.html';
-        return;
-      }
+  // Allow Stackly logo to go to Home Page
+  if (targetLink.closest('.dashboard-logo')) {
+    return;
+  }
 
-      // Check if it's the sidebar active button itself (e.g. logo, or active dashboard tab)
-      if (targetLink.classList.contains('active') && targetLink.closest('.dashboard-sidebar')) {
-        e.preventDefault();
-        return; // do nothing
-      }
+  // Allow logout button
+  if (targetLink.classList.contains('logout-btn') || targetLink.closest('.logout-btn')) {
+    e.preventDefault();
+    window.location.href = 'index.html';
+    return;
+  }
 
-      // Redirect everything else to 404.html
-      e.preventDefault();
-      window.location.href = '404.html';
-    });
+  // Check if it's the sidebar active button itself
+  if (targetLink.classList.contains('active') && targetLink.closest('.dashboard-sidebar')) {
+    e.preventDefault();
+    return;
+  }
+
+  // Redirect everything else to 404.html
+  e.preventDefault();
+  window.location.href = '404.html';
+});
   }
 
 });

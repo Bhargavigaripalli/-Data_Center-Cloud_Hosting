@@ -1879,4 +1879,98 @@ footer {
     gap: 20px;
     text-align: center;
   }
+  /* ABOUT PAGE */
+
+/* Sub Hero */
+.sub-hero {
+  padding: 130px 0 70px;
+  text-align: center;
+}
+
+.sub-hero h1 {
+  font-size: 42px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.sub-hero p,
+.sub-hero-text {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 100%;
+  padding: 0 10px;
+}
+
+/* Timeline */
+.timeline-container::after {
+  left: 20px;
+}
+
+.timeline-item {
+  width: 100%;
+  left: 0 !important;
+  padding-left: 50px;
+  padding-right: 0;
+}
+
+.timeline-dot {
+  left: 13px !important;
+}
+
+.timeline-card {
+  padding: 20px;
+}
+
+/* Team */
+.team-grid {
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+/* Values */
+.capabilities-grid {
+  grid-template-columns: 1fr;
+  gap: 25px;
+}
+
+/* Sustainability */
+.sustainability-section .infra-grid {
+  grid-template-columns: 1fr !important;
+}
+
+.sustainability-section .infra-content {
+  padding-right: 0;
+}
+
+.hero-image-container {
+  margin-top: 20px;
+}
+}
+@media (max-width: 480px) {
+
+  .sub-hero h1 {
+    font-size: 34px;
+  }
+
+  .sub-hero p,
+  .sub-hero-text {
+    font-size: 15px;
+  }
+
+  .section-header h2 {
+    font-size: 28px;
+  }
+
+  .timeline-card h3 {
+    font-size: 20px;
+  }
+
+  .timeline-date {
+    font-size: 14px;
+  }
+
+  .team-avatar {
+    width: 80px;
+    height: 80px;
+  }
 }
