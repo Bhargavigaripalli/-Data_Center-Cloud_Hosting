@@ -110,7 +110,16 @@
           <form id="noc-ticket-form">
             <div class="form-group">
               <label for="ticket-name">Developer Name</label>
-              <input type="text" id="ticket-name" class="form-input" placeholder="Sarah Miller" required>
+                 <input
+  type="text"
+  id="ticket-name"
+  class="form-input"
+  placeholder="Sarah Miller"
+  maxlength="16"
+  pattern="[A-Za-z ]+"
+  title="Only alphabets and spaces are allowed (maximum 16 characters)"
+  required
+>
             </div>
             
             <div class="form-group">
@@ -199,7 +208,15 @@
           <form id="visit-form">
             <div class="form-group">
               <label for="visit-name">Legal Name</label>
-              <input type="text" id="visit-name" class="form-input" required>
+              <input
+  type="text"
+  id="visit-name"
+  class="form-input"
+  maxlength="16"
+  pattern="[A-Za-z ]+"
+  title="Only alphabets and spaces allowed (maximum 16 characters)"
+  required
+>
             </div>
             <div class="form-group">
               <label for="visit-company">Enterprise Entity</label>
@@ -278,7 +295,11 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Stackly Infrastructure Networks. All rights reserved.</p>
+         <p>
+    &copy; 2026 Stackly Infrastructure Networks. All rights reserved.
+    |
+    <a href="404.html">Terms & Conditions</a>
+  </p>
         <div class="social-links">
           <a href="404.html"><i class="fa-brands fa-github"></i></a>
           <a href="404.html"><i class="fa-brands fa-twitter"></i></a>
@@ -290,27 +311,77 @@
 
   <script src="script.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Mock submit handlers for demo
-      const ticketForm = document.getElementById('noc-ticket-form');
-      const visitForm = document.getElementById('visit-form');
+document.addEventListener('DOMContentLoaded', () => {
 
-      if (ticketForm) {
-        ticketForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          alert("Ticket transmitted! Routing request to the next available NOC agent.");
-          ticketForm.reset();
-        });
-      }
+  // Forms
+  const ticketForm = document.getElementById('noc-ticket-form');
+  const visitForm = document.getElementById('visit-form');
 
-      if (visitForm) {
-        visitForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          alert("Tour request submitted! Our security clearances officer will reach out via email within 24 hours.");
-          visitForm.reset();
-        });
+  // Developer Name Validation
+  const ticketName = document.getElementById('ticket-name');
+
+  if (ticketName) {
+    ticketName.addEventListener('input', () => {
+      ticketName.value = ticketName.value.replace(/[^A-Za-z ]/g, '');
+
+      if (ticketName.value.length > 16) {
+        ticketName.value = ticketName.value.slice(0, 16);
       }
     });
-  </script>
+  }
+
+  // Legal Name Validation
+  const visitName = document.getElementById('visit-name');
+
+  if (visitName) {
+    visitName.addEventListener('input', () => {
+      visitName.value = visitName.value.replace(/[^A-Za-z ]/g, '');
+
+      if (visitName.value.length > 16) {
+        visitName.value = visitName.value.slice(0, 16);
+      }
+    });
+  }
+
+  // Ticket Form Submit
+  if (ticketForm) {
+    ticketForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = ticketName.value.trim();
+
+      if (!/^[A-Za-z ]{1,16}$/.test(name)) {
+        alert('Developer Name should contain only alphabets and spaces (Maximum 16 characters).');
+        ticketName.focus();
+        return;
+      }
+
+      alert('Ticket transmitted! Routing request to the next available NOC agent.');
+
+      window.location.href = '404.html';
+    });
+  }
+
+  // Visit Form Submit
+  if (visitForm) {
+    visitForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const legalName = visitName.value.trim();
+
+      if (!/^[A-Za-z ]{1,16}$/.test(legalName)) {
+        alert('Legal Name should contain only alphabets and spaces (Maximum 16 characters).');
+        visitName.focus();
+        return;
+      }
+
+      alert('Tour request submitted! Our security clearances officer will reach out via email within 24 hours.');
+
+      window.location.href = '404.html';
+    });
+  }
+
+});
+</script>
 </body>
 </html>
